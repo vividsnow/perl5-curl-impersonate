@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: build deps
         run: |
@@ -34,7 +34,7 @@ jobs:
           # Makefile.PL loads both of these to compute cflags/libs, so
           # --installdeps cannot bootstrap them -- it has to run Makefile.PL
           # first. Installing the Alien here is also what takes the time.
-          cpanm --notest Alien::Base::Wrapper 'Alien::curlimpersonate~>=0.02'
+          cpanm --notest Alien::Base::Wrapper 'Alien::curlimpersonate~>=0.05'
           cpanm --notest --installdeps .
 
       - name: build
